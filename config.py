@@ -68,6 +68,10 @@ def _base_dir_from_env() -> Path:
     return Path(override).resolve() if override else BASE_DIR
 
 
+def _env_flag(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).strip().lower() == "true"
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     if load_dotenv is not None:
@@ -89,6 +93,26 @@ def get_settings() -> Settings:
         vector_index_path=base_dir / "storage" / "chroma_db" / "vectors.json",
         vector_store_db_path=base_dir / "storage" / "chroma_db" / "vectors.db",
         bm25_index_path=base_dir / "storage" / "bm25_index" / "bm25.pkl",
+        # Re-read all environment-derived values here so that variables loaded
+        # from a `.env` file (loaded above) and runtime overrides are honored.
+        # The dataclass field defaults are only evaluated at import time, before
+        # `.env` is loaded, so they cannot be relied on for these values.
+        llm_model=os.getenv("RAG_GENERATION_MODEL", "gemini-2.5-flash"),
+        embedding_model=os.getenv("RAG_EMBEDDING_MODEL", "text-embedding-004"),
+        embedding_dimensions=int(os.getenv("RAG_EMBEDDING_DIMENSIONS", "256")),
+        max_chunk_tokens=int(os.getenv("RAG_MAX_CHUNK_TOKENS", "1500")),
+        soft_chunk_tokens=int(os.getenv("RAG_SOFT_CHUNK_TOKENS", "900")),
+        retrieval_top_k=int(os.getenv("RAG_RETRIEVAL_TOP_K", "8")),
+        retrieval_candidate_pool=int(os.getenv("RAG_RETRIEVAL_CANDIDATES", "30")),
+        rerank_candidate_pool=int(os.getenv("RAG_RERANK_CANDIDATES", "20")),
+        rrf_k=int(os.getenv("RAG_RRF_K", "60")),
+        use_remote_parsing=_env_flag("RAG_USE_REMOTE_PARSING", True),
+        use_remote_generation=_env_flag("RAG_USE_REMOTE_GENERATION", True),
+        use_remote_embeddings=_env_flag("RAG_USE_REMOTE_EMBEDDINGS", True),
+        use_remote_rerank=_env_flag("RAG_USE_REMOTE_RERANK", True),
+        llama_cloud_api_key=os.getenv("LLAMA_CLOUD_API_KEY", ""),
+        google_api_key=os.getenv("GOOGLE_API_KEY", ""),
+        cohere_api_key=os.getenv("COHERE_API_KEY", ""),
     )
     settings.ensure_directories()
     return settings
