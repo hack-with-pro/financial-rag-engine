@@ -1,0 +1,9 @@
+[
+  {
+    "query": "What was Apple's total net revenue for Q3 FY2025?",
+    "expected_answer": "$85.8 billion",
+    "expected_sources": ["apple_10q_q3_2025.pdf"],
+    "expected_sections": ["Condensed Consolidated Statements of Operations"],
+    "query_type": "factual"
+  }
+]

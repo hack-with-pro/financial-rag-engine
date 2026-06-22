@@ -1,0 +1,8 @@
+streamlit>=1.44.0
+python-dotenv>=1.0.1
+pypdf>=5.4.0
+google-genai>=1.62.0
+cohere>=5.15.0
+llama_cloud>=1.6.0
+
+

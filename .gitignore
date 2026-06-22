@@ -1,0 +1,38 @@
+.env
+.env.local
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.streamlit/secrets.toml
+storage/cache/
+storage/chroma_db/
+storage/bm25_index/
+storage/document_registry.db
+storage/audit_log.jsonl
+storage/evaluation_report.json
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Test artifacts
+.test_tmp/
+pytest-cache-files-*/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite journals
+*.db-journal
